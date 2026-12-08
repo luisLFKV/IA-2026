@@ -1,0 +1,275 @@
+# Fuentes de documentación que descarga ingestion/descargar_docs.py
+#
+# technology : nombre de la tecnología; también es la carpeta en data/docs/
+# repo       : repositorio Git oficial
+# ref        : rama que se descarga
+# version    : versión que se guardará en los metadatos del RAG
+#              ("latest" = el sitio no publica una versión única; el commit
+#              exacto queda en data/docs/manifiesto.json)
+# paths      : carpetas a descargar, cada una con su document_type
+# extensions : tipos de archivo que se copian
+# root_files : (opcional) patrones de archivos sueltos en la raíz del repo
+# base_url   : inicio de la URL pública de la documentación
+# url_rule   : cómo se completa source_url (se aplicará en la etapa de limpieza)
+# license    : licencia del contenido, para dar atribución
+
+sources:
+  - technology: javascript
+    repo: https://github.com/mdn/content.git
+    ref: main
+    version: latest
+    paths:
+      - path: files/en-us/web/javascript/guide
+        document_type: guide
+      - path: files/en-us/web/javascript/reference
+        document_type: reference
+    extensions: [".md"]
+    base_url: https://developer.mozilla.org/en-US/docs/
+    url_rule: mdn_slug          # campo "slug" del encabezado
+    license: CC-BY-SA-2.5
+
+  - technology: typescript
+    repo: https://github.com/microsoft/TypeScript-Website.git
+    ref: v2
+    version: latest
+    paths:
+      - path: packages/documentation/copy/en
+        document_type: guide
+    extensions: [".md"]
+    base_url: https://www.typescriptlang.org
+    url_rule: ts_permalink      # campo "permalink" del encabezado
+    license: CC-BY-4.0
+
+  - technology: react
+    repo: https://github.com/reactjs/react.dev.git
+    ref: main
+    version: "19.3"             # entre comillas: es texto, no un número
+    paths:
+      - path: src/content/learn
+        document_type: guide
+      - path: src/content/reference/react
+        document_type: reference
+      - path: src/content/reference/react-dom    # createRoot, hydrateRoot, etc.
+        document_type: reference
+    extensions: [".md", ".mdx"]
+    base_url: https://react.dev/
+    url_rule: react_path        # ruta sin "src/content/" ni extensión
+    license: CC-BY-4.0
+
+  - technology: nodejs
+    repo: https://github.com/nodejs/node.git
+    ref: v26.x                  # rama LTS; "main" es código en desarrollo
+    version: "26"
+    paths:
+      - path: doc/api
+        document_type: api
+    extensions: [".md"]
+    base_url: https://nodejs.org/docs/latest-v26.x/api/
+    url_rule: node_filename     # nombre del archivo + ".html"
+    license: MIT
+
+  - technology: git
+    repo: https://github.com/progit/progit2.git
+    ref: main
+    version: "2"                # segunda edición del libro, no versión de Git
+    paths:
+      - path: book
+        document_type: book
+    extensions: [".asc"]        # AsciiDoc, no Markdown
+    # Los títulos de capítulo están en la raíz e incluyen las secciones de book/
+    # El último es un script de ejemplo (sin extensión) que un capítulo inserta
+    root_files: ["ch*.asc", "A-*.asc", "B-*.asc", "C-*.asc",
+                 "book/07-git-tools/git-credential-read-only"]
+    base_url: https://git-scm.com/book/en/v2
+    url_rule: progit_titles     # se arma con los títulos de capítulo y sección
+    license: CC-BY-NC-SA-3.0
+
+  - technology: docker
+    repo: https://github.com/docker/docs.git
+    ref: main
+    version: latest
+    # La referencia de la CLI (data/cli/) queda para una segunda fase
+    paths:
+      - path: content/manuals
+        document_type: guide
+      - path: content/reference
+        document_type: reference
+      # Fragmentos que otras páginas insertan con {{% include %}}; no son
+      # páginas propias: en la limpieza se insertan donde se usan
+      - path: content/includes
+        document_type: include
+    extensions: [".md"]
+    base_url: https://docs.docker.com/
+    url_rule: docker_path       # ruta sin "content/" ni "manuals/"
+    license: Apache-2.0
+    
+  - technology: fastapi
+    repo: https://github.com/fastapi/fastapi.git
+    ref: master
+    version: latest
+    paths:
+      - path: docs/en/docs/tutorial
+        document_type: guide
+      - path: docs/en/docs/reference
+        document_type: reference
+      # Ejemplos de código que los .md insertan con {* ../../docs_src/... *};
+      # igual que content/includes en Docker, no generan documento propio
+      - path: docs_src
+        document_type: include
+    extensions: [".md", ".py"]
+    base_url: https://fastapi.tiangolo.com/
+    url_rule: fastapi_path      # ruta sin "docs/en/docs/" ni ".md"
+    license: MIT
+
+  - technology: openapi
+    repo: https://github.com/OAI/OpenAPI-Specification.git
+    ref: main
+    version: "3.1"
+    paths:
+      - path: versions
+        document_type: reference
+    extensions: [".md"]
+    base_url: https://spec.openapis.org/oas/
+    url_rule: openapi_version   # solo se conservará la especificación 3.1.x al limpiar
+    license: Apache-2.0
+
+  - technology: python
+    repo: https://github.com/python/cpython.git
+    ref: "3.13"
+    version: "3.13"
+    paths:
+      - path: Doc/tutorial
+        document_type: guide
+      - path: Doc/reference
+        document_type: reference
+    extensions: [".rst"]
+    base_url: https://docs.python.org/3.13/
+    url_rule: sphinx_html       # ruta sin "Doc/" y ".rst" -> ".html"
+    license: PSF-2.0
+
+  - technology: flask
+    repo: https://github.com/pallets/flask.git
+    ref: main
+    version: latest
+    paths:
+      - path: docs
+        document_type: guide
+    extensions: [".rst"]
+    base_url: https://flask.palletsprojects.com/en/stable/
+    url_rule: sphinx_html       # ruta sin "docs/" y ".rst" -> ".html"
+    license: BSD-3-Clause
+
+  - technology: django
+    repo: https://github.com/django/django.git
+    ref: stable/5.2.x
+    version: "5.2"
+    paths:
+      - path: docs/intro
+        document_type: guide
+      - path: docs/topics
+        document_type: guide
+      - path: docs/ref/contrib/admin
+        document_type: reference
+    extensions: [".txt"]
+    base_url: https://docs.djangoproject.com/en/5.2/
+    url_rule: django_path       # ruta sin "docs/" ni ".rst", terminada en "/"
+    license: BSD-3-Clause
+
+  - technology: sqlalchemy
+    repo: https://github.com/sqlalchemy/sqlalchemy.git
+    ref: rel_2_0
+    version: "2.0"
+    paths:
+      - path: doc/build/tutorial
+        document_type: guide
+      - path: doc/build/orm
+        document_type: reference
+    extensions: [".rst"]
+    base_url: https://docs.sqlalchemy.org/en/20/
+    url_rule: sphinx_html       # ruta sin "doc/build/" y ".rst" -> ".html"
+    license: MIT
+  
+  # Integrante 2: Java y bases de datos
+  - technology: java
+    repo: https://github.com/openjdk/jdk21u.git
+    ref: master
+    version: "21"
+    paths:
+      - path: src/java.base/share/classes/java/lang
+        document_type: reference
+      - path: src/java.base/share/classes/java/util
+        document_type: reference
+      - path: src/java.base/share/classes/java/io
+        document_type: reference
+      - path: src/java.base/share/classes/java/time
+        document_type: reference
+      - path: src/java.sql/share/classes/java/sql
+        document_type: reference
+    extensions: [".java"]
+    base_url: https://docs.oracle.com/en/java/javase/21/docs/api/
+    url_rule: java_javadoc
+    license: GPL-2.0-only WITH Classpath-exception-2.0
+
+  - technology: springboot
+    repo: https://github.com/spring-projects/spring-boot.git
+    ref: 3.5.x
+    version: "3.5"
+    paths:
+      - path: spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference
+        document_type: reference
+    extensions: [".adoc", ".java", ".kt", ".xml", ".yaml", ".yml", ".properties"]
+    base_url: https://docs.spring.io/spring-boot/3.5/reference/
+    url_rule: springboot_antora
+    license: Apache-2.0
+
+  - technology: maven
+    repo: https://github.com/apache/maven-site.git
+    ref: master
+    version: latest
+    paths:
+      - path: content/markdown/guides
+        document_type: guide
+    extensions: [".md"]
+    base_url: https://maven.apache.org/
+    url_rule: maven_path
+    license: Apache-2.0
+
+  - technology: postgresql
+    repo: https://github.com/postgres/postgres.git
+    ref: REL_17_STABLE
+    version: "17"
+    paths:
+      - path: doc/src/sgml
+        document_type: reference
+    extensions: [".sgml"]
+    base_url: https://www.postgresql.org/docs/17/
+    url_rule: postgres_id
+    license: PostgreSQL
+
+  - technology: mongodb
+    repo: https://github.com/mongodb/docs.git
+    ref: main
+    version: "8.0"
+    paths:
+      - path: content/manual/v8.0/source
+        document_type: reference
+    extensions: [".txt", ".rst", ".yaml", ".yml", ".js", ".json"]
+    base_url: https://www.mongodb.com/docs/v8.0/
+    url_rule: mongodb_path
+    license: CC-BY-NC-SA-3.0
+
+  - technology: redis
+    repo: https://github.com/redis/docs.git
+    ref: main
+    version: latest
+    paths:
+      - path: content/develop
+        document_type: guide
+      - path: content/operate/oss_and_stack
+        document_type: guide
+      - path: content/commands
+        document_type: reference
+    extensions: [".md"]
+    base_url: https://redis.io/docs/latest/
+    url_rule: redis_path
+    license: CC-BY-NC-SA-4.0

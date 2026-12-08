@@ -1,0 +1,326 @@
+[
+  {
+    "technology": "django",
+    "repo": "https://github.com/django/django.git",
+    "ref": "stable/5.2.x",
+    "paths": [
+      "docs/intro",
+      "docs/topics",
+      "docs/ref/contrib/admin"
+    ],
+    "extensions": [
+      ".txt"
+    ],
+    "root_files": [],
+    "commit": "f38c858cdb3cb15fc47d1cde5ead505d30f01f6b",
+    "downloaded_at": "2026-12-06T22:16:15+00:00",
+    "license": "BSD-3-Clause",
+    "files": 86
+  },
+  {
+    "technology": "docker",
+    "repo": "https://github.com/docker/docs.git",
+    "ref": "main",
+    "paths": [
+      "content/manuals",
+      "content/reference",
+      "content/includes"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "8c7ac9f701a11587624e3701a364765a105281d2",
+    "downloaded_at": "2026-12-04T04:59:48+00:00",
+    "license": "Apache-2.0",
+    "files": 998
+  },
+  {
+    "technology": "fastapi",
+    "repo": "https://github.com/fastapi/fastapi.git",
+    "ref": "master",
+    "paths": [
+      "docs/en/docs/tutorial",
+      "docs/en/docs/reference",
+      "docs_src"
+    ],
+    "extensions": [
+      ".md",
+      ".py"
+    ],
+    "root_files": [],
+    "commit": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+    "downloaded_at": "2026-12-06T22:07:18+00:00",
+    "license": "MIT",
+    "files": 562
+  },
+  {
+    "technology": "flask",
+    "repo": "https://github.com/pallets/flask.git",
+    "ref": "main",
+    "paths": [
+      "docs"
+    ],
+    "extensions": [
+      ".rst"
+    ],
+    "root_files": [],
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "downloaded_at": "2026-12-06T22:07:29+00:00",
+    "license": "BSD-3-Clause",
+    "files": 76
+  },
+  {
+    "technology": "git",
+    "repo": "https://github.com/progit/progit2.git",
+    "ref": "main",
+    "paths": [
+      "book"
+    ],
+    "extensions": [
+      ".asc"
+    ],
+    "root_files": [
+      "ch*.asc",
+      "A-*.asc",
+      "B-*.asc",
+      "C-*.asc",
+      "book/07-git-tools/git-credential-read-only"
+    ],
+    "commit": "a013e3230a1207cfa5ae94d28ba7d2021063c337",
+    "downloaded_at": "2026-12-05T04:46:07+00:00",
+    "license": "CC-BY-NC-SA-3.0",
+    "files": 105
+  },
+  {
+    "technology": "java",
+    "repo": "https://github.com/openjdk/jdk21u.git",
+    "ref": "master",
+    "paths": [
+      "src/java.base/share/classes/java/lang",
+      "src/java.base/share/classes/java/util",
+      "src/java.base/share/classes/java/io",
+      "src/java.base/share/classes/java/time",
+      "src/java.sql/share/classes/java/sql"
+    ],
+    "extensions": [
+      ".java"
+    ],
+    "root_files": [],
+    "commit": "44be5c6faa2608aa81e9bf95d7aeb669a5308e1c",
+    "downloaded_at": "2026-12-07T00:33:38+00:00",
+    "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+    "files": 903
+  },
+  {
+    "technology": "javascript",
+    "repo": "https://github.com/mdn/content.git",
+    "ref": "main",
+    "paths": [
+      "files/en-us/web/javascript/guide",
+      "files/en-us/web/javascript/reference"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "58d3bad21ea0eb40b041258dd92f3b14351594c5",
+    "downloaded_at": "2026-12-04T04:59:20+00:00",
+    "license": "CC-BY-SA-2.5",
+    "files": 1349
+  },
+  {
+    "technology": "maven",
+    "repo": "https://github.com/apache/maven-site.git",
+    "ref": "master",
+    "paths": [
+      "content/markdown/guides"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "a8698fd91de2b9dd7240ef4b3eeac07f0bd22564",
+    "downloaded_at": "2026-12-07T00:33:46+00:00",
+    "license": "Apache-2.0",
+    "files": 69
+  },
+  {
+    "technology": "mongodb",
+    "repo": "https://github.com/mongodb/docs.git",
+    "ref": "main",
+    "paths": [
+      "content/manual/v8.0/source"
+    ],
+    "extensions": [
+      ".txt",
+      ".rst",
+      ".yaml",
+      ".yml",
+      ".js",
+      ".json"
+    ],
+    "root_files": [],
+    "commit": "eaf5be0d47ecae99ee36f58275aa3a68df56b7a0",
+    "downloaded_at": "2026-12-07T00:34:17+00:00",
+    "license": "CC-BY-NC-SA-3.0",
+    "files": 4522
+  },
+  {
+    "technology": "nodejs",
+    "repo": "https://github.com/nodejs/node.git",
+    "ref": "v26.x",
+    "paths": [
+      "doc/api"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "531c5472f82e9c806506a2b9d42f7d28e3ad1b2e",
+    "downloaded_at": "2026-12-04T04:59:31+00:00",
+    "license": "MIT",
+    "files": 71
+  },
+  {
+    "technology": "openapi",
+    "repo": "https://github.com/OAI/OpenAPI-Specification.git",
+    "ref": "main",
+    "paths": [
+      "versions"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "4f86429f134f7e48b6351563549b4502fc69de52",
+    "downloaded_at": "2026-12-06T22:07:21+00:00",
+    "license": "Apache-2.0",
+    "files": 23
+  },
+  {
+    "technology": "postgresql",
+    "repo": "https://github.com/postgres/postgres.git",
+    "ref": "REL_17_STABLE",
+    "paths": [
+      "doc/src/sgml"
+    ],
+    "extensions": [
+      ".sgml"
+    ],
+    "root_files": [],
+    "commit": "2edfcde3f3a3116e499114a63c9d3bd441ba5562",
+    "downloaded_at": "2026-12-07T00:33:52+00:00",
+    "license": "PostgreSQL",
+    "files": 386
+  },
+  {
+    "technology": "python",
+    "repo": "https://github.com/python/cpython.git",
+    "ref": "3.13",
+    "paths": [
+      "Doc/tutorial",
+      "Doc/reference"
+    ],
+    "extensions": [
+      ".rst"
+    ],
+    "root_files": [],
+    "commit": "e82a65ade532d4204e9c507e462dbcce8815fb93",
+    "downloaded_at": "2026-12-06T22:07:26+00:00",
+    "license": "PSF-2.0",
+    "files": 28
+  },
+  {
+    "technology": "react",
+    "repo": "https://github.com/reactjs/react.dev.git",
+    "ref": "main",
+    "paths": [
+      "src/content/learn",
+      "src/content/reference/react",
+      "src/content/reference/react-dom"
+    ],
+    "extensions": [
+      ".md",
+      ".mdx"
+    ],
+    "root_files": [],
+    "commit": "db4c455c987537e4f28a0ac10aa79f81e7756f05",
+    "downloaded_at": "2026-12-04T04:31:00+00:00",
+    "license": "CC-BY-4.0",
+    "files": 143
+  },
+  {
+    "technology": "redis",
+    "repo": "https://github.com/redis/docs.git",
+    "ref": "main",
+    "paths": [
+      "content/develop",
+      "content/operate/oss_and_stack",
+      "content/commands"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "390da1dcf01e2b000a9304fdfc041daf312ea0ff",
+    "downloaded_at": "2026-12-07T00:34:35+00:00",
+    "license": "CC-BY-NC-SA-4.0",
+    "files": 2990
+  },
+  {
+    "technology": "springboot",
+    "repo": "https://github.com/spring-projects/spring-boot.git",
+    "ref": "3.5.x",
+    "paths": [
+      "spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference"
+    ],
+    "extensions": [
+      ".adoc",
+      ".java",
+      ".kt",
+      ".xml",
+      ".yaml",
+      ".yml",
+      ".properties"
+    ],
+    "root_files": [],
+    "commit": "93edd167bda17fbf69f046dd999868b49e771a95",
+    "downloaded_at": "2026-12-07T00:33:43+00:00",
+    "license": "Apache-2.0",
+    "files": 84
+  },
+  {
+    "technology": "sqlalchemy",
+    "repo": "https://github.com/sqlalchemy/sqlalchemy.git",
+    "ref": "rel_2_0",
+    "paths": [
+      "doc/build/tutorial",
+      "doc/build/orm"
+    ],
+    "extensions": [
+      ".rst"
+    ],
+    "root_files": [],
+    "commit": "b1ed65e4cb83aba7a777737f012f5ff903652ca4",
+    "downloaded_at": "2026-12-06T22:07:37+00:00",
+    "license": "MIT",
+    "files": 99
+  },
+  {
+    "technology": "typescript",
+    "repo": "https://github.com/microsoft/TypeScript-Website.git",
+    "ref": "v2",
+    "paths": [
+      "packages/documentation/copy/en"
+    ],
+    "extensions": [
+      ".md"
+    ],
+    "root_files": [],
+    "commit": "bfee36f956e2f15cc48b5a10516dfd857a1607ba",
+    "downloaded_at": "2026-12-04T04:59:59+00:00",
+    "license": "CC-BY-4.0",
+    "files": 133
+  }
+]
